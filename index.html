@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTrack Cloud - Ready to Use</title>
+    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&family=SF+Pro+Text:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --ios-blue: #007AFF;
+            --ios-green: #34C759;
+            --ios-red: #FF3B30;
+            --ios-orange: #FF9500;
+            --ios-purple: #AF52DE;
+            --bg-primary: #F2F2F7;
+            --bg-secondary: #FFFFFF;
+            --text-primary: #000000;
+            --text-secondary: #8E8E93;
+            --border-color: #E5E5EA;
+            --shadow: rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            max-width: 430px;
+            margin: 0 auto;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .status-bar {
+            height: 44px;
+            background: var(--bg-secondary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .sync-indicator {
+            font-size: 12px;
+            color: var(--ios-green);
+            margin-left: 8px;
+        }
+
+        .sync-indicator.syncing {
+            color: var(--ios-orange);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .nav-bar {
+            background: var(--bg-secondary);
+            padding: 12px 20px;
+            border-bottom: 0.5px solid var(--border-color);
+        }
+
+        .nav-title {
+            font-family: 'SF Pro Display', sans-serif;
+            font-size: 34px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .tab-bar {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 430px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 0.5px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0 24px;
+            z-index: 1000;
+        }
+
+        .tab-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            padding: 4px 16px;
+        }
+
+        .tab-icon {
+            font-size: 24px;
+        }
+
+        .tab-label {
+            font-size: 10px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .tab-item.active .tab-icon {
+            color: var(--ios-blue);
+        }
+
+        .tab-item.active .tab-label {
+            color: var(--ios-blue);
+        }
+
+        .content {
+            padding: 0 0 100px;
+            min-height: calc(100vh - 140px);
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            margin: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+
+        .card-header {
+            padding: 16px;
+            border-bottom: 0.5px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            font-family: 'SF Pro Display', sans-serif;
+        }
+
+        .card-action {
+            color: var(--ios-blue);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 4px 8px;
+        }
+
+        .card-body {
+            padding: 16px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 16px;
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 2px 8px var(--shadow);
+            cursor: pointer;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            font-family: 'SF Pro Display', sans-serif;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .list-item {
+            padding: 16px;
+            background: var(--bg-secondary);
+            border-bottom: 0.5px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .list-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--ios-blue), var(--ios-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .list-content {
+            flex: 1;
+        }
+
+        .list-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .list-subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .list-badge {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-due {
+            background: rgba(255, 59, 48, 0.1);
+            color: var(--ios-red);
+        }
+
+        .badge-paid {
+            background: rgba(52, 199, 89, 0.1);
+            color: var(--ios-green);
+        }
+
+        .btn {
+            padding: 14px 24px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            font-family: 'SF Pro Text', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--ios-blue);
+            color: white;
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        .btn-secondary {
+            background: var(--bg-primary);
+            color: var(--ios-blue);
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        .fab {
+            position: fixed;
+            bottom: 100px;
+            right: calc(50% - 195px);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--ios-blue);
+            color: white;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 122, 255, 0.4);
+            z-index: 999;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 2000;
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            border-radius: 16px 16px 0 0;
+            width: 100%;
+            max-width: 430px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 0.5px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            background: var(--bg-secondary);
+            z-index: 10;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            font-family: 'SF Pro Display', sans-serif;
+        }
+
+        .modal-close {
+            color: var(--ios-blue);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: 'SF Pro Text', sans-serif;
+        }
+
+        .search-bar {
+            padding: 12px 16px;
+            background: var(--bg-primary);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 36px;
+            background: var(--bg-secondary);
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+        }
+
+        .search-wrapper {
+            position: relative;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .class-selector {
+            display: flex;
+            gap: 8px;
+            padding: 12px 16px;
+            overflow-x: auto;
+            background: var(--bg-secondary);
+        }
+
+        .class-chip {
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: var(--bg-primary);
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .class-chip.active {
+            background: var(--ios-blue);
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        .empty-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+            opacity: 0.3;
+        }
+
+        .empty-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .empty-subtitle {
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        .toast {
+            position: fixed;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: var(--ios-green);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            z-index: 3000;
+            transition: transform 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 0.5px solid var(--border-color);
+        }
+
+        .detail-label {
+            color: var(--text-secondary);
+        }
+
+        .detail-value {
+            font-weight: 600;
+        }
+
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            flex-direction: column;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--bg-primary);
+            border-top: 4px solid var(--ios-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .segment-control {
+            display: flex;
+            background: var(--bg-primary);
+            border-radius: 12px;
+            padding: 2px;
+            margin: 16px;
+        }
+
+        .segment-item {
+            flex: 1;
+            padding: 8px 16px;
+            text-align: center;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .segment-item.active {
+            background: white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="spinner"></div>
+        <p style="margin-top: 20px; color: var(--text-secondary);">Connecting to cloud...</p>
+    </div>
+
+    <div class="app-container" id="appContainer" style="display: none;">
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div>
+                <span id="currentTime">9:41</span>
+                <span class="sync-indicator" id="syncStatus">☁️</span>
+            </div>
+            <div>📶 🔋</div>
+        </div>
+
+        <!-- Navigation Bar -->
+        <div class="nav-bar">
+            <div class="nav-title" id="navTitle">Dashboard</div>
+            <div class="nav-subtitle" id="navSubtitle">Welcome back, Admin</div>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Dashboard -->
+            <div class="content-section active" id="dashboard">
+                <div class="stats-grid">
+                    <div class="stat-card" onclick="switchTab(1)">
+                        <div class="stat-icon" style="background: rgba(0, 122, 255, 0.1); color: var(--ios-blue);">👨‍🎓</div>
+                        <div class="stat-value" id="totalStudents">0</div>
+                        <div class="stat-label">Total Students</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(52, 199, 89, 0.1); color: var(--ios-green);">💰</div>
+                        <div class="stat-value" id="totalRevenue">$0</div>
+                        <div class="stat-label">Revenue</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(255, 59, 48, 0.1); color: var(--ios-red);">⚠️</div>
+                        <div class="stat-value" id="pendingDues">0</div>
+                        <div class="stat-label">Pending</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(255, 149, 0, 0.1); color: var(--ios-orange);">📚</div>
+                        <div class="stat-value">8</div>
+                        <div class="stat-label">Classes</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Quick Actions</div>
+                    </div>
+                    <div class="card-body">
+                        <button class="btn btn-primary" onclick="openModal('addStudent')">+ Add New Student</button>
+                        <button class="btn btn-secondary" onclick="openModal('recordPayment')">Record Payment</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Recent Activity</div>
+                    </div>
+                    <div id="recentActivity">
+                        <div class="empty-state">
+                            <div class="empty-icon">📋</div>
+                            <div class="empty-title">No Activity Yet</div>
+                            <div class="empty-subtitle">Start by adding students</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Students -->
+            <div class="content-section" id="students">
+                <div class="search-bar">
+                    <div class="search-wrapper">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" class="search-input" placeholder="Search students..." id="studentSearch" oninput="filterStudents()">
+                    </div>
+                </div>
+
+                <div class="class-selector">
+                    <div class="class-chip active" data-class="all" onclick="filterByClass('all')">All</div>
+                    <div class="class-chip" data-class="9" onclick="filterByClass('9')">Grade 9</div>
+                    <div class="class-chip" data-class="10" onclick="filterByClass('10')">Grade 10</div>
+                    <div class="class-chip" data-class="11" onclick="filterByClass('11')">Grade 11</div>
+                    <div class="class-chip" data-class="12" onclick="filterByClass('12')">Grade 12</div>
+                </div>
+
+                <div class="card" id="studentsList"></div>
+            </div>
+
+            <!-- Billing -->
+            <div class="content-section" id="billing">
+                <div class="segment-control">
+                    <div class="segment-item active" onclick="switchBillingView('pending')">Pending</div>
+                    <div class="segment-item" onclick="switchBillingView('paid')">Paid</div>
+                    <div class="segment-item" onclick="switchBillingView('overdue')">Overdue</div>
+                </div>
+                <div class="card" id="billingList"></div>
+            </div>
+
+            <!-- Reports -->
+            <div class="content-section" id="reports">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Financial Summary</div>
+                    </div>
+                    <div class="card-body" id="financialSummary"></div>
+                </div>
+            </div>
+
+            <!-- Settings -->
+            <div class="content-section" id="settings">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Cloud Status</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="detail-row">
+                            <div class="detail-label">Connection</div>
+                            <div class="detail-value" style="color: var(--ios-green);">Connected ☁️</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Sync</div>
+                            <div class="detail-value">Real-time</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Bar -->
+        <div class="tab-bar">
+            <div class="tab-item active" onclick="switchTab(0)">
+                <div class="tab-icon">📊</div>
+                <div class="tab-label">Dashboard</div>
+            </div>
+            <div class="tab-item" onclick="switchTab(1)">
+                <div class="tab-icon">👨‍🎓</div>
+                <div class="tab-label">Students</div>
+            </div>
+            <div class="tab-item" onclick="switchTab(2)">
+                <div class="tab-icon">💰</div>
+                <div class="tab-label">Billing</div>
+            </div>
+            <div class="tab-item" onclick="switchTab(3)">
+                <div class="tab-icon">📈</div>
+                <div class="tab-label">Reports</div>
+            </div>
+            <div class="tab-item" onclick="switchTab(4)">
+                <div class="tab-icon">⚙️</div>
+                <div class="tab-label">Settings</div>
+            </div>
+        </div>
+
+        <button class="fab" onclick="openModal('addStudent')">+</button>
+        <div class="toast" id="toast"></div>
+
+        <!-- Add Student Modal -->
+        <div class="modal" id="addStudentModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">Add New Student</div>
+                    <div class="modal-close" onclick="closeModal('addStudent')">Cancel</div>
+                </div>
+                <div class="modal-body">
+                    <form id="addStudentForm" onsubmit="addStudent(event)">
+                        <div class="form-group">
+                            <label class="form-label">Student Name *</label>
+                            <input type="text" class="form-input" id="studentName" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Grade *</label>
+                            <select class="form-select" id="studentGrade" required>
+                                <option value="">Select Grade</option>
+                                <option value="9">Grade 9</option>
+                                <option value="10">Grade 10</option>
+                                <option value="11">Grade 11</option>
+                                <option value="12">Grade 12</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Section *</label>
+                            <select class="form-select" id="studentSection" required>
+                                <option value="">Select Section</option>
+                                <option value="A">Section A</option>
+                                <option value="B">Section B</option>
+                                <option value="C">Section C</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Parent Name *</label>
+                            <input type="text" class="form-input" id="parentName" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Contact *</label>
+                            <input type="tel" class="form-input" id="contactNumber" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email *</label>
+                            <input type="email" class="form-input" id="studentEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Address *</label>
+                            <input type="text" class="form-input" id="studentAddress" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Date of Birth *</label>
+                            <input type="date" class="form-input" id="studentDOB" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Student</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Record Payment Modal -->
+        <div class="modal" id="recordPaymentModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">Record Payment</div>
+                    <div class="modal-close" onclick="closeModal('recordPayment')">Cancel</div>
+                </div>
+                <div class="modal-body">
+                    <form id="paymentForm" onsubmit="recordPayment(event)">
+                        <div class="form-group">
+                            <label class="form-label">Student *</label>
+                            <select class="form-select" id="paymentStudent" required>
+                                <option value="">Select Student</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Amount *</label>
+                            <input type="number" class="form-input" id="paymentAmount" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Method *</label>
+                            <select class="form-select" id="paymentMethod" required>
+                                <option value="">Select Method</option>
+                                <option value="cash">Cash</option>
+                                <option value="card">Card</option>
+                                <option value="bank">Bank Transfer</option>
+                                <option value="mobile">Mobile Payment</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Type *</label>
+                            <select class="form-select" id="paymentType" required>
+                                <option value="">Select Type</option>
+                                <option value="tuition">Tuition Fee</option>
+                                <option value="library">Library Fee</option>
+                                <option value="sports">Sports Fee</option>
+                                <option value="exam">Exam Fee</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Record Payment</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+
+    <script>
+        // Firebase Config
+        const firebaseConfig = {
+            "apiKey": "AIzaSyAsTEsaH0iXveSFc1vq_fTVvYPvVd73yIY",
+            "authDomain": "school-vms-c010b.firebaseapp.com",
+            "databaseURL": "https://school-vms-c010b-default-rtdb.firebaseio.com",
+            "projectId": "school-vms-c010b",
+            "storageBucket": "school-vms-c010b.firebasestorage.app",
+            "messagingSenderId": "662813303575",
+            "appId": "1:662813303575:web:530e5aa6ddf6618655cd52",
+            "measurementId": "G-3WG4MNFM3K"
+        };
+
+        let db = null;
+        let students = [];
+        let settings = {
+            schoolName: 'Springfield High',
+            feeStructure: { grade910: 850, grade1112: 950, library: 120, sports: 150 }
+        };
+        let currentTab = 0;
+        let currentClass = 'all';
+        let currentBillingView = 'pending';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                firebase.initializeApp(firebaseConfig);
+                db = firebase.database();
+                setupRealtimeListeners();
+                await loadAllData();
+                document.getElementById('loadingScreen').style.display = 'none';
+                document.getElementById('appContainer').style.display = 'block';
+                showToast('Connected to cloud!');
+                updateClock();
+                setInterval(updateClock, 1000);
+            } catch (error) {
+                alert('Connection error: ' + error.message);
+            }
+        });
+
+        function setupRealtimeListeners() {
+            db.ref('students').on('value', (snapshot) => {
+                const data = snapshot.val();
+                students = data ? Object.values(data) : [];
+                refreshAllViews();
+            });
+
+            db.ref('settings').on('value', (snapshot) => {
+                const data = snapshot.val();
+                if (data) settings = data;
+            });
+        }
+
+        async function loadAllData() {
+            const snapshot = await db.ref('students').once('value');
+            const data = snapshot.val();
+            students = data ? Object.values(data) : [];
+            refreshAllViews();
+        }
+
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('currentTime').textContent = 
+                now.getHours().toString().padStart(2, '0') + ':' + 
+                now.getMinutes().toString().padStart(2, '0');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function switchTab(index) {
+            document.querySelectorAll('.tab-item').forEach((t, i) => {
+                t.classList.toggle('active', i === index);
+            });
+            document.querySelectorAll('.content-section').forEach((s, i) => {
+                s.classList.toggle('active', i === index);
+            });
+            const titles = ['Dashboard', 'Students', 'Billing', 'Reports', 'Settings'];
+            document.getElementById('navTitle').textContent = titles[index];
+            currentTab = index;
+        }
+
+        function openModal(name) {
+            document.getElementById(name + 'Modal').classList.add('active');
+            if (name === 'recordPayment') populatePaymentStudents();
+        }
+
+        function closeModal(name) {
+            document.getElementById(name + 'Modal').classList.remove('active');
+        }
+
+        async function addStudent(e) {
+            e.preventDefault();
+            const grade = parseInt(document.getElementById('studentGrade').value);
+            const newStudent = {
+                id: Date.now(),
+                name: document.getElementById('studentName').value,
+                grade: grade,
+                section: document.getElementById('studentSection').value,
+                parent: document.getElementById('parentName').value,
+                contact: document.getElementById('contactNumber').value,
+                email: document.getElementById('studentEmail').value,
+                address: document.getElementById('studentAddress').value,
+                dob: document.getElementById('studentDOB').value,
+                enrollmentDate: new Date().toISOString(),
+                fees: {
+                    tuition: grade <= 10 ? settings.feeStructure.grade910 : settings.feeStructure.grade1112,
+                    library: settings.feeStructure.library,
+                    sports: settings.feeStructure.sports
+                },
+                payments: [],
+                dues: grade <= 10 ? settings.feeStructure.grade910 : settings.feeStructure.grade1112
+            };
+            await db.ref(`students/${newStudent.id}`).set(newStudent);
+            closeModal('addStudent');
+            document.getElementById('addStudentForm').reset();
+            showToast('Student added!');
+        }
+
+        async function recordPayment(e) {
+            e.preventDefault();
+            const studentId = parseInt(document.getElementById('paymentStudent').value);
+            const amount = parseFloat(document.getElementById('paymentAmount').value);
+            const student = students.find(s => s.id === studentId);
+            if (!student) return;
+
+            const payment = {
+                id: Date.now(),
+                date: new Date().toISOString(),
+                amount: amount,
+                type: document.getElementById('paymentType').value,
+                method: document.getElementById('paymentMethod').value
+            };
+
+            if (!student.payments) student.payments = [];
+            student.payments.unshift(payment);
+            student.dues = Math.max(0, student.dues - amount);
+            await db.ref(`students/${student.id}`).set(student);
+            closeModal('recordPayment');
+            document.getElementById('paymentForm').reset();
+            showToast('Payment recorded!');
+        }
+
+        function refreshAllViews() {
+            renderDashboard();
+            renderStudents();
+            renderBilling();
+            renderReports();
+        }
+
+        function renderDashboard() {
+            document.getElementById('totalStudents').textContent = students.length;
+            const revenue = students.reduce((sum, s) => 
+                sum + (s.payments || []).reduce((p, pay) => p + pay.amount, 0), 0);
+            document.getElementById('totalRevenue').textContent = `$${revenue.toLocaleString()}`;
+            document.getElementById('pendingDues').textContent = students.filter(s => s.dues > 0).length;
+
+            const activity = students.slice(0, 3).map(s => {
+                const initials = s.name.split(' ').map(n => n[0]).join('');
+                return `
+                    <div class="list-item">
+                        <div class="list-avatar">${initials}</div>
+                        <div class="list-content">
+                            <div class="list-title">${s.name}</div>
+                            <div class="list-subtitle">Grade ${s.grade}-${s.section}</div>
+                        </div>
+                        ${s.dues > 0 ? `<div class="list-badge badge-due">$${s.dues}</div>` : `<div class="list-badge badge-paid">Paid</div>`}
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('recentActivity').innerHTML = activity || `
+                <div class="empty-state">
+                    <div class="empty-icon">📋</div>
+                    <div class="empty-title">No Activity Yet</div>
+                </div>
+            `;
+        }
+
+        function renderStudents() {
+            let filtered = students;
+            if (currentClass !== 'all') {
+                filtered = students.filter(s => s.grade == currentClass);
+            }
+            const search = document.getElementById('studentSearch')?.value.toLowerCase() || '';
+            if (search) {
+                filtered = filtered.filter(s => 
+                    s.name.toLowerCase().includes(search) ||
+                    s.parent.toLowerCase().includes(search)
+                );
+            }
+
+            const html = filtered.map(s => {
+                const initials = s.name.split(' ').map(n => n[0]).join('');
+                return `
+                    <div class="list-item">
+                        <div class="list-avatar">${initials}</div>
+                        <div class="list-content">
+                            <div class="list-title">${s.name}</div>
+                            <div class="list-subtitle">Grade ${s.grade}-${s.section} • ${s.parent}</div>
+                        </div>
+                        ${s.dues > 0 ? `<div class="list-badge badge-due">$${s.dues}</div>` : `<div class="list-badge badge-paid">Paid</div>`}
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('studentsList').innerHTML = html || `
+                <div class="empty-state">
+                    <div class="empty-icon">🔍</div>
+                    <div class="empty-title">No students found</div>
+                </div>
+            `;
+        }
+
+        function filterStudents() {
+            renderStudents();
+        }
+
+        function filterByClass(grade) {
+            currentClass = grade;
+            document.querySelectorAll('.class-chip').forEach(c => {
+                c.classList.toggle('active', c.dataset.class === grade);
+            });
+            renderStudents();
+        }
+
+        function renderBilling() {
+            let filtered = students;
+            if (currentBillingView === 'pending') {
+                filtered = students.filter(s => s.dues > 0 && s.dues < s.fees.tuition * 2);
+            } else if (currentBillingView === 'paid') {
+                filtered = students.filter(s => s.dues === 0);
+            } else {
+                filtered = students.filter(s => s.dues >= s.fees.tuition * 2);
+            }
+
+            const html = filtered.map(s => {
+                const initials = s.name.split(' ').map(n => n[0]).join('');
+                return `
+                    <div class="list-item">
+                        <div class="list-avatar">${initials}</div>
+                        <div class="list-content">
+                            <div class="list-title">${s.name}</div>
+                            <div class="list-subtitle">Grade ${s.grade}-${s.section}</div>
+                        </div>
+                        ${s.dues > 0 ? `<div class="list-badge badge-due">$${s.dues}</div>` : `<div class="list-badge badge-paid">Paid</div>`}
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('billingList').innerHTML = html || `
+                <div class="empty-state">
+                    <div class="empty-icon">✅</div>
+                    <div class="empty-title">All clear!</div>
+                </div>
+            `;
+        }
+
+        function switchBillingView(view) {
+            currentBillingView = view;
+            document.querySelectorAll('.segment-item').forEach(i => i.classList.remove('active'));
+            event.target.classList.add('active');
+            renderBilling();
+        }
+
+        function renderReports() {
+            const revenue = students.reduce((sum, s) => 
+                sum + (s.payments || []).reduce((p, pay) => p + pay.amount, 0), 0);
+            const pending = students.reduce((sum, s) => sum + (s.dues || 0), 0);
+
+            document.getElementById('financialSummary').innerHTML = `
+                <div class="detail-row">
+                    <div class="detail-label">Total Collected</div>
+                    <div class="detail-value" style="color: var(--ios-green);">$${revenue.toLocaleString()}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Pending</div>
+                    <div class="detail-value" style="color: var(--ios-orange);">$${pending.toLocaleString()}</div>
+                </div>
+            `;
+        }
+
+        function populatePaymentStudents() {
+            const select = document.getElementById('paymentStudent');
+            select.innerHTML = '<option value="">Select Student</option>' + 
+                students.map(s => `<option value="${s.id}">${s.name} - Grade ${s.grade}-${s.section} (Due: $${s.dues})</option>`).join('');
+        }
+
+        document.querySelectorAll('.modal').forEach(m => {
+            m.addEventListener('click', e => {
+                if (e.target === m) m.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
